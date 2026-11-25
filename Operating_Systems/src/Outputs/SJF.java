@@ -175,6 +175,7 @@ public class SJF {
 
     static void generateTable() {
 
+         clearResults(); // Clear output before validating process count. 
         try {
             int n = Integer.parseInt(number.getText().trim());
 

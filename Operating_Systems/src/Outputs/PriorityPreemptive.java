@@ -155,6 +155,10 @@ public class PriorityPreemptive extends JPanel {
     }
 
     private void generateRows() {
+
+        clearResults(); // Clear output before validating process count.
+
+        
         try {
             int count = Integer.parseInt(processCount.getText().trim());
             if (count < 1 || count > 100) {
