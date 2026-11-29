@@ -133,24 +133,27 @@ All three simulators include sample data and input validation.
 
 5. Project Structure
 
+Operating-System-3ITB-Group-2-Brainzzz.jar
+README.md
 Operating_Systems/
-├── src/
-│   ├── Outputs/
-│   │   ├── MainMenu.java
-│   │   ├── SJF.java
-│   │   ├── PriorityPreemptive.java
-│   │   ├── CLOOK.java
-│   │   ├── SJFAdapter.java
-│   │   ├── PriorityAdapter.java
-│   │   ├── CLOOKAdapter.java
-│   │   └── InterfaceTest.java
-│   └── shared/
-│       ├── CPUScheduler.java
-│       ├── CPUProcess.java
-│       ├── CPUResult.java
-│       ├── DiskScheduler.java
-│       └── DiskResult.java
-└── Operating-System-3ITB-Group-2-Brainzzz.jar
+└── src/
+    ├── Outputs/
+    │   ├── MainMenu.java
+    │   ├── SJF.java
+    │   ├── PriorityPreemptive.java
+    │   ├── CLOOK.java
+    │   ├── SJFAdapter.java
+    │   ├── PriorityAdapter.java
+    │   ├── CLOOKAdapter.java
+    │   └── InterfaceTest.java
+    └── shared/
+        ├── CPUScheduler.java
+        ├── CPUProcess.java
+        ├── CPUResult.java
+        ├── DiskScheduler.java
+        └── DiskResult.java
+
+        
 
 The Outputs package contains the scheduling algorithms, graphical interfaces, adapters, and Main Menu. The shared package contains the interfaces and result structures used for integration.
 
