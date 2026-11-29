@@ -249,15 +249,6 @@ public class CLOOK {
 
             boolean right = direction.getSelectedIndex() == 0;
 
-            // Tawagin ung separate C-LOOK algorithm.
-
-            /*
-            
-                        sequence = CLOOKAlgorithm.calculate(queue, start, right);
-
-            long total = CLOOKAlgorithm.totalMovement(sequence);
-            
-            */
 
             // Tawagin ung separate C-LOOK algorithm, from the shared interface
 

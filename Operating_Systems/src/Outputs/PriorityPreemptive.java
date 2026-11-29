@@ -239,19 +239,7 @@ public class PriorityPreemptive extends JPanel {
         try {
 
 
-            /*    
-             // old code ni Jared pre shared interface era
-            List<Job> jobs = new ArrayList<>();
-            for (int row = 0; row < tableModel.getRowCount(); row++) {
-                int pid = readNumber(row, 0, 1, Integer.MAX_VALUE);
-                int arrival = readNumber(row, 1, 0, 10000);
-                int burst = readNumber(row, 2, 1, 10000);
-                int priority = readNumber(row, 3, 0, Integer.MAX_VALUE);
-                jobs.add(new Job(pid, arrival, burst, priority));
-            }
-            result = new PriorityPreemptiveScheduler().schedule(jobs); // Algorithm is separate sa GUI.
-            */
-
+    
 
 
             //New code ng Priopreempt for shared interface
@@ -281,16 +269,7 @@ public class PriorityPreemptive extends JPanel {
 
 
 
-                /*  Old code pre Shared interface
-                
-                        for (int i = 0; i < result.jobs().size(); i++) {
-            Job job = result.jobs().get(i);
-            text.append(String.format("%-6s %5d %5d %5d %5d %5d %5d %5d%n",
-                    "P" + job.pid(), job.arrival(), job.burst(), job.priority(),
-                    result.completion(i), result.turnaround(i), result.waiting(i), result.response(i)));
-        }
-                
-                */
+
 
         //New code for the shared interface format
 

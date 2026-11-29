@@ -278,64 +278,6 @@ public class SJF {
 
         clearResults();
 
-        
-        
-        
-        
-        
-        /* 
-
-           // Old code ni Margarette pre Interface era
-
-        
-              // Pass ung inputs sa separate SJF algorithm.
-        SJFResult answer = SJFAlgorithm.calculate(at, bt);
-
-        // Display ung computed results.
-        for (int i = 0; i < n; i++) {
-
-            result.addRow(new Object[]{
-                "P" + (i + 1),
-                at[i],
-                bt[i],
-                answer.ct[i],
-                answer.tat[i],
-                answer.wt[i],
-                answer.rt[i]
-            });
-        }
-
-        // Display ung averages at CPU metrics.
-        avgCT.setText(
-            String.format("Average CT: %.2f", answer.avgCT));
-
-        avgWT.setText(
-            String.format("Average WT: %.2f", answer.avgWT));
-
-        avgTAT.setText(
-            String.format("Average TAT: %.2f", answer.avgTAT));
-
-        avgRT.setText(
-            String.format("Average RT: %.2f", answer.avgRT));
-
-        cpuUtil.setText(
-            String.format("CPU Utilization: %.2f%%",
-                answer.utilization));
-
-        throughput.setText(
-            String.format("Throughput: %.4f",
-                answer.throughput));
-
-        // Adjust ung scale pag sobrang haba ng execution time.
-        double scale = Math.min(80.0, 30000.0 / answer.totalTime);
-
-        // Display ung saved Gantt segments.
-        for (SJFSegment step : answer.timeline) {
-            addGantt(step.process, step.start, step.end, scale);
-        }
-        
-        */
-     
 
 
         // Dito ung shared interfaces, basically parehas lang logic nya pero shared 
