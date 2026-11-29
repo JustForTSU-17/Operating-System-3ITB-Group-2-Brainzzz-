@@ -1,4 +1,3 @@
-
 package Outputs;
 
 import java.util.*;
@@ -73,3 +72,4 @@ public class SJFAdapter implements shared.CPUScheduler {
         );
     }
 }
+

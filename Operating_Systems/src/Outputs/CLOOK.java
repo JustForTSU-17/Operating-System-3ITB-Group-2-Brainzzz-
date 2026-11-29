@@ -4,6 +4,9 @@ import java.awt.*;
 import java.util.*;
 import javax.swing.*;
 
+import shared.DiskResult; // Shared interface at result type
+import shared.DiskScheduler;
+
 /*
  * Algorithm: Circular LOOK (C-LOOK)
  * Owner: Andrei Benedict Manalad
@@ -16,9 +19,11 @@ import javax.swing.*;
  * Valid cylinders range from 0 to disk size - 1.
  */
 
+
 public class CLOOK {
 
     static JFrame frame = new JFrame("C-LOOK Simulator");
+    static DiskScheduler scheduler = new CLOOKAdapter(); //  C-LOOK is used through the shared DiskSCheduler interface
 
     static JTextField requests = new JTextField();
     static JTextField head = new JTextField();
@@ -245,9 +250,29 @@ public class CLOOK {
             boolean right = direction.getSelectedIndex() == 0;
 
             // Tawagin ung separate C-LOOK algorithm.
-            sequence = CLOOKAlgorithm.calculate(queue, start, right);
+
+            /*
+            
+                        sequence = CLOOKAlgorithm.calculate(queue, start, right);
 
             long total = CLOOKAlgorithm.totalMovement(sequence);
+            
+            */
+
+            // Tawagin ung separate C-LOOK algorithm, from the shared interface
+
+                        DiskResult answer = scheduler.schedule(queue, start, size, right);
+
+            sequence = new ArrayList<>(answer.seekSequence());
+            long total = answer.totalMovement();
+
+
+
+
+
+
+
+
 
             String seek = "" + start;
             String movement = "";

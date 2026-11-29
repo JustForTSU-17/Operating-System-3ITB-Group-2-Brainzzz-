@@ -8,6 +8,10 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
 
+
+import shared.CPUProcess; // FOR THE SHARED INTERFACE
+import shared.CPUResult;
+
 /**
  * Algorithm: Priority Preemptive CPU Scheduling
  * Owner: Jared Maqkenzy Leonardo
@@ -118,7 +122,11 @@ public class PriorityPreemptive extends JPanel {
     private final JTextField processCount = new JTextField("10", 4);
     private final JTextArea output = new JTextArea();
     private final GanttChart gantt = new GanttChart();
-    private ScheduleResult result;
+    private CPUResult result;
+
+        // Priority Preemptive is used through the shared CPUScheduler interface.
+    private final shared.CPUScheduler scheduler = new PriorityAdapter();
+
 
     public PriorityPreemptive() {
         setLayout(new BorderLayout(8, 8));
@@ -229,6 +237,10 @@ public class PriorityPreemptive extends JPanel {
         }
         clearResults(); // Hide ung old results bago mag-run ulit.
         try {
+
+
+            /*    
+             // old code ni Jared pre shared interface era
             List<Job> jobs = new ArrayList<>();
             for (int row = 0; row < tableModel.getRowCount(); row++) {
                 int pid = readNumber(row, 0, 1, Integer.MAX_VALUE);
@@ -238,6 +250,23 @@ public class PriorityPreemptive extends JPanel {
                 jobs.add(new Job(pid, arrival, burst, priority));
             }
             result = new PriorityPreemptiveScheduler().schedule(jobs); // Algorithm is separate sa GUI.
+            */
+
+
+
+            //New code ng Priopreempt for shared interface
+                        List<CPUProcess> processes = new ArrayList<>();
+            for (int row = 0; row < tableModel.getRowCount(); row++) {
+                int pid = readNumber(row, 0, 1, Integer.MAX_VALUE);
+                int arrival = readNumber(row, 1, 0, 10000);
+                int burst = readNumber(row, 2, 1, 10000);
+                int priority = readNumber(row, 3, 0, Integer.MAX_VALUE);
+                processes.add(new CPUProcess(pid, arrival, burst, priority));
+            }
+            result = scheduler.schedule(processes); // Through the shared CPUScheduler interface.
+
+
+
             showResults();
             gantt.refresh();
         } catch (IllegalArgumentException e) {
@@ -249,12 +278,31 @@ public class PriorityPreemptive extends JPanel {
         StringBuilder text = new StringBuilder();
         text.append(String.format("%-6s %5s %5s %5s %5s %5s %5s %5s%n",
                 "PID", "AT", "BT", "PRI", "CT", "TAT", "WT", "RT"));
-        for (int i = 0; i < result.jobs().size(); i++) {
+
+
+
+                /*  Old code pre Shared interface
+                
+                        for (int i = 0; i < result.jobs().size(); i++) {
             Job job = result.jobs().get(i);
             text.append(String.format("%-6s %5d %5d %5d %5d %5d %5d %5d%n",
                     "P" + job.pid(), job.arrival(), job.burst(), job.priority(),
                     result.completion(i), result.turnaround(i), result.waiting(i), result.response(i)));
         }
+                
+                */
+
+        //New code for the shared interface format
+
+                for (CPUResult.ProcessResult row : result.processes()) {
+            CPUProcess job = row.process();
+            text.append(String.format("%-6s %5d %5d %5d %5d %5d %5d %5d%n",
+                    "P" + job.pid(), job.arrival(), job.burst(), job.priority(),
+                    row.completion(), row.turnaround(), row.waiting(), row.response()));
+        }
+
+
+
         text.append(String.format(Locale.US,
                 "%nAverage TAT: %.2f%nAverage WT: %.2f%nAverage RT: %.2f%n"
                 + "CPU utilization: %.2f%%%nThroughput: %.4f processes/time unit%n",
@@ -266,12 +314,16 @@ public class PriorityPreemptive extends JPanel {
     private final class GanttChart extends JPanel {
         private static final int SCALE = 32;
         private static final int MAX_WIDTH = 30000;
+
+        private long totalTime() { // End of the last Gantt block.
+            return result.timeline().get(result.timeline().size() - 1).end();
+        }
         private double pixelsPerUnit() {
             if (result == null) return SCALE;
-            return Math.min(SCALE, (MAX_WIDTH - 36.0) / result.totalTime()); // Compress pag mahaba.
+            return Math.min(SCALE, (MAX_WIDTH - 36.0) / totalTime()); // Compress pag mahaba.
         }
         void refresh() {
-            long total = result == null ? 0 : result.totalTime();
+            long total = result == null ? 0 : totalTime();
             int width = (int) Math.ceil(36 + total * pixelsPerUnit());
             setPreferredSize(new Dimension(Math.max(600, width), 100));
             revalidate();
@@ -284,16 +336,16 @@ public class PriorityPreemptive extends JPanel {
             Graphics2D pen = (Graphics2D) graphics.create();
             double scale = pixelsPerUnit();
             int lastLabelEnd = -1;
-            for (Segment segment : result.segments()) {
+            for (CPUResult.Segment segment : result.timeline()) {
                 int left = 18 + (int) Math.round(segment.start() * scale);
                 int right = 18 + (int) Math.round(segment.end() * scale);
                 int width = Math.max(1, right - left); // Time-scaled ung bawat block.
-                boolean idle = segment.jobIndex() == -1;
+                boolean idle = segment.pid() == -1;
                 pen.setColor(idle ? Color.LIGHT_GRAY : Color.WHITE);
                 pen.fillRect(left, 20, width, 40);
                 pen.setColor(Color.BLACK);
                 pen.drawRect(left, 20, width, 40);
-                String name = idle ? "IDLE" : "P" + result.jobs().get(segment.jobIndex()).pid();
+                String name = idle ? "IDLE" : "P" + segment.pid();
                 if (pen.getFontMetrics().stringWidth(name) + 10 <= width) {
                     pen.drawString(name, left + 5, 45);
                 }
@@ -303,8 +355,8 @@ public class PriorityPreemptive extends JPanel {
                     lastLabelEnd = left + pen.getFontMetrics().stringWidth(time);
                 }
             }
-            String end = Long.toString(result.totalTime());
-            int endX = 18 + (int) Math.round(result.totalTime() * scale)
+            String end = Long.toString(totalTime());
+            int endX = 18 + (int) Math.round(totalTime() * scale)
                     - pen.getFontMetrics().stringWidth(end);
             if (endX > lastLabelEnd + 5) pen.drawString(end, endX, 80);
             pen.dispose();

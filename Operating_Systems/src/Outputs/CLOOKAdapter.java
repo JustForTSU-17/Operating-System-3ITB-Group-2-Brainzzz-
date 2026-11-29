@@ -1,12 +1,11 @@
-
 package Outputs;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import shared.DiskResult;
 import shared.DiskScheduler;
 
+// Connect ung C-LOOK sa shared DiskScheduler interface.
 public class CLOOKAdapter implements DiskScheduler {
 
     @Override
@@ -27,41 +26,14 @@ public class CLOOKAdapter implements DiskScheduler {
             queue.add(track);
         }
 
-        // Same sorting logic as the original C-LOOK.
-        Collections.sort(queue);
+        // Use the original C-LOOK algorithm (no second copy of the logic).
+        ArrayList<Integer> order = CLOOKAlgorithm.calculate(queue, head, right);
+        long total = CLOOKAlgorithm.totalMovement(order);
 
-        if (!right) {
-            Collections.reverse(queue);
-        }
-
-        ArrayList<Integer> order = new ArrayList<>();
-        order.add(head);
-
-        // Service requests in the selected direction.
-        for (int track : queue) {
-            if ((right && track >= head) ||
-                (!right && track <= head)) {
-                order.add(track);
-            }
-        }
-
-        // Jump to the other side for remaining requests.
-        for (int track : queue) {
-            if ((right && track < head) ||
-                (!right && track > head)) {
-                order.add(track);
-            }
-        }
-
+        // Head movement for each step.
         ArrayList<Integer> movements = new ArrayList<>();
-        long total = 0;
-
         for (int i = 1; i < order.size(); i++) {
-            int distance = (int) Math.abs(
-                (long) order.get(i) - order.get(i - 1));
-
-            movements.add(distance);
-            total += distance;
+            movements.add(Math.abs(order.get(i) - order.get(i - 1)));
         }
 
         return new DiskResult(
