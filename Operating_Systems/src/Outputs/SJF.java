@@ -311,23 +311,23 @@ public class SJF {
 
         // Display ung averages at CPU metrics.
         avgCT.setText(
-            String.format("Average CT: %.2f", totalCT / n));
+            String.format("Average CT: %.2f ms", totalCT / n));
 
         avgWT.setText(
-            String.format("Average WT: %.2f", answer.averageWaiting()));
+            String.format("Average WT: %.2f ms", answer.averageWaiting()));
 
         avgTAT.setText(
-            String.format("Average TAT: %.2f", answer.averageTurnaround()));
+            String.format("Average TAT: %.2f ms", answer.averageTurnaround()));
 
         avgRT.setText(
-            String.format("Average RT: %.2f", answer.averageResponse()));
+            String.format("Average RT: %.2f ms", answer.averageResponse()));
 
         cpuUtil.setText(
             String.format("CPU Utilization: %.2f%%",
                 answer.utilization()));
 
         throughput.setText(
-            String.format("Throughput: %.4f",
+            String.format("Throughput: %.4f processes/ms",
                 answer.throughput()));
 
         // Adjust ung scale pag sobrang haba ng execution time.
