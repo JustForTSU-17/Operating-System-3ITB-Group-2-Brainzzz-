@@ -156,19 +156,18 @@ public class PriorityPreemptive extends JPanel {
 
     private void generateRows() {
 
-        clearResults(); // Clear output before validating process count.
+        clearResults();
 
-        
         try {
             int count = Integer.parseInt(processCount.getText().trim());
-            if (count < 1 || count > 100) {
-                throw new IllegalArgumentException("Enter 1 to 100 processes.");
+            if (count < 10 || count > 20) {
+                throw new IllegalArgumentException("Enter 10 to 20 processes.");
             }
             tableModel.setRowCount(0);
             for (int pid = 1; pid <= count; pid++) {
                 tableModel.addRow(new Object[]{pid, 0, 1, 1});
             }
-            clearResults();
+            
         } catch (NumberFormatException e) {
             showError("Whole numbers only.");
         } catch (IllegalArgumentException e) {

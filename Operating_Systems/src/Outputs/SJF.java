@@ -180,9 +180,9 @@ public class SJF {
             int n = Integer.parseInt(number.getText().trim());
 
             // Minimum of 10, maximum of 20 processes lang.
-            if (n < 1 || n > 20) {
+            if (n < 10 || n > 20) {
                 JOptionPane.showMessageDialog(
-                    frame, "Enter 1 to 20 processes.");
+                    frame, "Enter 10 to 20 processes.");
                 return;
             }
 
