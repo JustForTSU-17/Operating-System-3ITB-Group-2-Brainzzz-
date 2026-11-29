@@ -7,6 +7,13 @@ import javax.swing.*;
  * Integrated main menu for Group 2 - Brainzzz.
  * Launches the group's existing SJF, Priority Preemptive and C-LOOK GUIs
  * without changing the algorithms or their on-screen interfaces.
+ * 
+ * 
+ * Members:
+ * 
+ * Love Leonardo - SJF
+ * Jared Leonardo - Priority Preemptive
+ * Andrei Manalad - CLOOK
  */
 
 public class MainMenu extends JFrame {
@@ -95,8 +102,7 @@ public class MainMenu extends JFrame {
     private void openSJF() {
         if (!sjfOpened) {
             SJF.main(new String[0]);
-            // The existing standalone SJF.main() sets EXIT_ON_CLOSE.
-            // Override it so closing the SJF window does not exit this app.
+// pag inexit mo yung isang app, hindi maeexit yung buong app
             SJF.frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
             sjfOpened = true;
         }
@@ -109,6 +115,7 @@ public class MainMenu extends JFrame {
             priorityWindow.setContentPane(new PriorityPreemptive());
             priorityWindow.setSize(1050, 650);
             priorityWindow.setLocationRelativeTo(this);
+            // pag inexit mo yung isang app, hindi maeexit yung buong app
             priorityWindow.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         }
         showWindow(priorityWindow);
@@ -117,7 +124,7 @@ public class MainMenu extends JFrame {
     private void openCLOOK() {
         if (!clookOpened) {
             CLOOK.main(new String[0]);
-            // The existing standalone CLOOK.main() sets EXIT_ON_CLOSE.
+        // pag inexit mo yung isang app, hindi maeexit yung buong app   
             CLOOK.frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
             clookOpened = true;
         }
