@@ -56,7 +56,7 @@ Open a terminal or Command Prompt inside the folder.
 
 Execute:
 
-java -jar OperatingSystemsSimulator.jar
+java -jar Operating-System-3ITB-Group-2-Brainzzz.jar
 
 The Main Menu will appear, allowing access to the three scheduling simulators.
 
@@ -150,7 +150,7 @@ Operating_Systems/
 │       ├── CPUResult.java
 │       ├── DiskScheduler.java
 │       └── DiskResult.java
-└── OperatingSystemsSimulator.jar
+└── Operating-System-3ITB-Group-2-Brainzzz.jar
 
 The Outputs package contains the scheduling algorithms, graphical interfaces, adapters, and Main Menu. The shared package contains the interfaces and result structures used for integration.
 
