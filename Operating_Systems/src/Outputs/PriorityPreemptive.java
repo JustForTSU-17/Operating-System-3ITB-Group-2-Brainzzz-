@@ -283,8 +283,8 @@ public class PriorityPreemptive extends JPanel {
 
 
         text.append(String.format(Locale.US,
-                "%nAverage TAT: %.2f%nAverage WT: %.2f%nAverage RT: %.2f%n"
-                + "CPU utilization: %.2f%%%nThroughput: %.4f processes/time unit%n",
+                "%nAverage TAT: %.2f ms%nAverage WT: %.2f ms%nAverage RT: %.2f ms%n"
+                + "CPU utilization: %.2f%%%nThroughput: %.4f processes/ms%n",
                 result.averageTurnaround(), result.averageWaiting(), result.averageResponse(),
                 result.utilization(), result.throughput()));
         output.setText(text.toString());
