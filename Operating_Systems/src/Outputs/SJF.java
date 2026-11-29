@@ -1,7 +1,18 @@
+package Outputs;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.ArrayList;
+
+
+
+
+//All of these are para sa shared interface ng SJF and Prio Preemp
+import java.util.List;
+import shared.CPUProcess;
+import shared.CPUResult;
+import shared.CPUScheduler;
 
 /**
  * Algorithm: Shortest Job First (Non-Preemptive)
@@ -17,6 +28,11 @@ import java.util.ArrayList;
 public class SJF {
 
     static JFrame frame = new JFrame("SJF Simulator");
+
+        // SJF is used through the shared CPUScheduler interface.
+    static CPUScheduler scheduler = new SJFAdapter();
+
+
     static JTextField number = new JTextField("10", 5);
 
     // Columns ng input at results table.
@@ -173,6 +189,7 @@ public class SJF {
 
     static void generateTable() {
 
+         clearResults(); // Clear output before validating process count. 
         try {
             int n = Integer.parseInt(number.getText().trim());
 
@@ -206,16 +223,16 @@ public class SJF {
         number.setText("10");
 
         // Sample PID, AT at BT.
-        input.addRow(new Object[]{"P1", 0, 7});
-        input.addRow(new Object[]{"P2", 2, 4});
-        input.addRow(new Object[]{"P3", 4, 3});
-        input.addRow(new Object[]{"P4", 5, 2});
-        input.addRow(new Object[]{"P5", 7, 6});
-        input.addRow(new Object[]{"P6", 9, 1});
-        input.addRow(new Object[]{"P7", 12, 2});
-        input.addRow(new Object[]{"P8", 12, 4});
-        input.addRow(new Object[]{"P9", 15, 3});
-        input.addRow(new Object[]{"P10", 16, 5});
+        input.addRow(new Object[]{"P1", 0, 8});
+        input.addRow(new Object[]{"P2", 1, 4});
+        input.addRow(new Object[]{"P3", 2, 2});
+        input.addRow(new Object[]{"P4", 3, 6});
+        input.addRow(new Object[]{"P5", 4, 3});
+        input.addRow(new Object[]{"P6", 6, 5});
+        input.addRow(new Object[]{"P7", 8, 1});
+        input.addRow(new Object[]{"P8", 10, 7});
+        input.addRow(new Object[]{"P9", 12, 2});
+        input.addRow(new Object[]{"P10", 14, 4});
     }
 
     static void calculateSJF() {
@@ -224,6 +241,8 @@ public class SJF {
         if (inputTable.isEditing()) {
             inputTable.getCellEditor().stopCellEditing();
         }
+
+        clearResults(); // So that if theres a case na nagrun ka ng error, hindi magdidisplay yung old output. 
 
         int n = input.getRowCount();
 
@@ -259,51 +278,77 @@ public class SJF {
 
         clearResults();
 
-        // Pass ung inputs sa separate SJF algorithm.
-        SJFResult answer = SJFAlgorithm.calculate(at, bt);
+
+
+        // Dito ung shared interfaces, basically parehas lang logic nya pero shared 
+
+                // Put ung inputs sa shared format. PIDs are P1 to Pn; SJF has no priority, so 0.
+        List<CPUProcess> processes = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            processes.add(new CPUProcess(i + 1, at[i], bt[i], 0));
+        }
+
+        // Pass ung inputs sa SJF algorithm through the shared CPUScheduler interface.
+        CPUResult answer = scheduler.schedule(processes);
 
         // Display ung computed results.
+        double totalCT = 0;
         for (int i = 0; i < n; i++) {
+
+            CPUResult.ProcessResult row = answer.processes().get(i);
+            totalCT += row.completion();
 
             result.addRow(new Object[]{
                 "P" + (i + 1),
                 at[i],
                 bt[i],
-                answer.ct[i],
-                answer.tat[i],
-                answer.wt[i],
-                answer.rt[i]
+                row.completion(),
+                row.turnaround(),
+                row.waiting(),
+                row.response()
             });
         }
 
         // Display ung averages at CPU metrics.
         avgCT.setText(
-            String.format("Average CT: %.2f", answer.avgCT));
+            String.format("Average CT: %.2f", totalCT / n));
 
         avgWT.setText(
-            String.format("Average WT: %.2f", answer.avgWT));
+            String.format("Average WT: %.2f", answer.averageWaiting()));
 
         avgTAT.setText(
-            String.format("Average TAT: %.2f", answer.avgTAT));
+            String.format("Average TAT: %.2f", answer.averageTurnaround()));
 
         avgRT.setText(
-            String.format("Average RT: %.2f", answer.avgRT));
+            String.format("Average RT: %.2f", answer.averageResponse()));
 
         cpuUtil.setText(
             String.format("CPU Utilization: %.2f%%",
-                answer.utilization));
+                answer.utilization()));
 
         throughput.setText(
             String.format("Throughput: %.4f",
-                answer.throughput));
+                answer.throughput()));
 
         // Adjust ung scale pag sobrang haba ng execution time.
-        double scale = Math.min(80.0, 30000.0 / answer.totalTime);
+        List<CPUResult.Segment> timeline = answer.timeline();
+        long totalTime = timeline.get(timeline.size() - 1).end();
+        double scale = Math.min(80.0, 30000.0 / totalTime);
 
-        // Display ung saved Gantt segments.
-        for (SJFSegment step : answer.timeline) {
-            addGantt(step.process, step.start, step.end, scale);
+        // Display ung saved Gantt segments. PID -1 means idle.
+        for (CPUResult.Segment step : timeline) {
+            String name = step.pid() == -1 ? "Idle" : "P" + step.pid();
+            addGantt(name, (int) step.start(), (int) step.end(), scale);
         }
+
+
+
+
+
+
+        
+        
+  
 
         gantt.revalidate();
         gantt.repaint();
